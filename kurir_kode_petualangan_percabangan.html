@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kurir Kode: Petualangan Percabangan</title>
+<style>
+:root{--bg:#e8f0ea;--card:#fff;--ink:#16301f;--mute:#566b5d;--line:#c9d9ce;--acc:#1d7a4a;--accink:#fff;--ok:#16794a;--okbg:#dcf3e5;--bad:#b8392f;--badbg:#fbe4e0;--hit:#ffd966;--code:#f3f7f4;--story:#fff8e1;--storyline:#e8c868;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1f17;--card:#172a20;--ink:#e6f2ea;--mute:#9bb5a4;--line:#2a4234;--acc:#5fd08f;--accink:#06180d;--ok:#5fd08f;--okbg:#173a27;--bad:#ff8b80;--badbg:#42201c;--hit:#6e5a14;--code:#10211a;--story:#2a2713;--storyline:#6b5a1c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1f17;--card:#172a20;--ink:#e6f2ea;--mute:#9bb5a4;--line:#2a4234;--acc:#5fd08f;--accink:#06180d;--ok:#5fd08f;--okbg:#173a27;--bad:#ff8b80;--badbg:#42201c;--hit:#6e5a14;--code:#10211a;--story:#2a2713;--storyline:#6b5a1c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Georgia,"Times New Roman",serif;min-height:100vh}
+main{max-width:660px;margin:0 auto;padding:18px 16px 44px}
+h1{font:800 29px/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;margin:4px 0 8px}
+h2{font:800 20px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 8px}
+p{margin:0 0 10px}
+.ui,button,.tag,.bar{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.story{background:var(--story);border:2px solid var(--storyline);border-radius:16px;padding:16px;margin:12px 0;font-size:18px}
+button{font:700 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 14px;text-align:left}
+button:hover:not(:disabled){border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--accink);padding:12px 22px;font-size:18px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:800;font-size:14px;color:var(--accink);background:var(--acc)}
+.tag.sedang{background:#c27a00;color:#fff}.tag.sulit{background:#b8392f;color:#fff}
+.dots{display:flex;gap:6px;margin:8px 0}.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.dots i.done{background:var(--acc)}.dots i.now{background:var(--storyline)}
+.opts{display:grid;gap:8px;margin:10px 0}
+.tip{border-left:6px solid var(--acc);padding:4px 12px;margin:10px 0;background:var(--code);border-radius:0 10px 10px 0;font:600 15.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.code{display:grid;gap:8px;margin:12px 0}
+.blk{font:600 15.5px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;background:var(--code);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;overflow-x:auto;color:var(--ink);text-align:left}
+.blk.decl{border-style:dashed}
+.blk.hit{background:var(--hit);border-color:var(--ink)}
+.blk.skip{opacity:.5}
+.none{font-weight:700}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;font:600 16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fb.ok{background:var(--okbg);border:2px solid var(--ok)}.fb.no{background:var(--badbg);border:2px solid var(--bad)}
+.fb ul{margin:8px 0;padding-left:20px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+[hidden]{display:none!important}
+:root{--sky:#cfe8f3;--gnd:#7fb069;--stone:#9aa5a0;--wood:#9b6b3d;--dark:#2a2a33}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#1d3a4a;--gnd:#2f5d3a;--stone:#58645e;--wood:#6e4c2c;--dark:#0b0b10}}
+:root[data-theme="dark"]{--sky:#1d3a4a;--gnd:#2f5d3a;--stone:#58645e;--wood:#6e4c2c;--dark:#0b0b10}
+.scene{border:2px solid var(--line);border-radius:16px;overflow:hidden;margin:12px 0;background:var(--sky)}
+#scene{display:block;width:100%;height:auto}
+#scene text{font-family:system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.bob{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.cloud{animation:cl 30s linear infinite alternate}
+@keyframes cl{to{transform:translateX(60px)}}
+.flame{animation:fl .4s infinite alternate;transform-box:fill-box;transform-origin:bottom}
+@keyframes fl{to{transform:scale(1.2)}}
+.go .cour{animation:go 2.4s ease-in-out forwards}
+@keyframes go{to{transform:translateX(var(--d))}}
+.enter .cour{animation:goout 2.4s ease-in-out forwards}
+@keyframes goout{70%{opacity:1}100%{transform:translateX(var(--d));opacity:0}}
+.bump .cour{animation:bump 2.2s ease-in-out forwards}
+@keyframes bump{45%{transform:translateX(var(--d))}60%{transform:translateX(calc(var(--d) - 12px))}100%{transform:translateX(0)}}
+.door{transform-box:fill-box;transform-origin:top}
+.open .door{animation:dopen .9s .3s forwards}
+@keyframes dopen{to{transform:scaleY(.05)}}
+.bridge{transform-box:fill-box;transform-origin:left}
+.fall .bridge{animation:fall 1.2s .7s forwards}
+@keyframes fall{to{transform:rotate(55deg);opacity:.3}}
+.cglow{opacity:0}.lit .cglow{animation:glow 1s .8s forwards}
+@keyframes glow{to{opacity:.9}}
+.gem{animation:gm 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes gm{to{transform:scale(1.25)}}
+.medal{transform-box:fill-box;transform-origin:center;animation:medal .8s 2s both}
+@keyframes medal{0%{transform:scale(0)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+.bug .machine{animation:shake .12s 10 1.9s}
+@keyframes shake{50%{transform:translateX(4px)}}
+.star{transform-box:fill-box;transform-origin:center;animation:star 1.8s both}
+@keyframes star{0%{opacity:0;transform:scale(0)}30%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:translateY(-34px)}}
+@media (prefers-reduced-motion:reduce){.scene *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+  <h1>Kurir Kode: Petualangan Percabangan</h1>
+  <div class="story">
+    <p>Kamu kurir muda dari Desa Kode. Tugasmu mengantar <b>Permata Logika</b> ke Menara Algoritma melewati enam pos berbahaya.</p>
+    <p>Di setiap pos kamu mengambil keputusan. Keputusanmu menentukan nilai di dalam kode, dan <b>kodelah yang memutuskan nasib perjalananmu</b>.</p>
+  </div>
+  <div class="card ui">
+    <h2>Cara bermain</h2>
+    <p>1. Baca cerita, lalu pilih keputusanmu.<br>2. Lihat kodenya dan tebak blok mana yang dijalankan.<br>3. Baca hasilnya dan lanjutkan ceritanya.</p>
+    <p class="mute">Tingkat kesulitan naik: Mudah (if, if-else), Sedang (&amp;&amp; dan else-if), Sulit (urutan kondisi dan bos akhir).</p>
+  </div>
+  <button class="main" id="start">Mulai petualangan</button>
+</section>
+
+<section id="play" hidden>
+  <div class="bar"><span><span class="tag" id="stage"></span> <span id="ctitle"></span></span><span>Poin: <span id="score">0</span></span></div>
+  <div class="dots" id="dots"></div>
+  <div class="scene"><svg id="scene" viewBox="0 0 360 180" role="img" aria-label="Ilustrasi pos perjalanan"></svg></div>
+  <div class="story" id="story"></div>
+  <div class="tip" id="tip"></div>
+  <div class="ui" style="font-weight:700" id="choiceq"></div>
+  <div class="opts" id="opts"></div>
+  <div id="codearea" hidden>
+    <div class="ui" style="font-weight:700" id="ask"></div>
+    <div class="code" id="code"></div>
+    <div class="opts" id="nonebtn"></div>
+  </div>
+  <div id="fb"></div>
+  <div id="fixarea"></div>
+  <div id="outcome"></div>
+  <div style="margin-top:12px"><button class="main" id="next" hidden>Lanjut</button></div>
+</section>
+
+<section id="end" hidden>
+  <div class="story">
+    <h2 id="endrank"></h2>
+    <p id="endtext"></p>
+  </div>
+  <div class="card ui"><p id="endscore"></p></div>
+  <button class="main" id="again">Main lagi</button>
+</section>
+</main>
+
+<script>
+var CH=[
+{stage:"Mudah",title:"Gerbang Hutan",
+ story:"Matahari baru naik ketika kamu tiba di Gerbang Hutan. Penjaga gerbang menyilangkan tombaknya. “Hanya yang punya tiket boleh lewat,” katanya, sambil menunjuk loket kecil di sebelahnya.",
+ tip:"if hanya punya satu jalur. Kalau kondisinya salah, program tidak melakukan apa-apa.",
+ q:"Apa keputusanmu?",
+ opts:[{l:"Beli 1 tiket di loket",v:{tiket:1}},{l:"Coba lewat tanpa tiket",v:{tiket:0}}],
+ decl:function(v){return "int tiket = "+v.tiket+";"},
+ blocks:[{c:function(v){return v.tiket>=1},ct:"tiket >= 1",t:"if (tiket >= 1) {\n    printf(\"Gerbang dibuka!\");\n}",out:"Gerbang berderit dan terbuka. Kamu melangkah masuk ke hutan dengan lega."}],
+ noElse:true,none:"Tidak ada blok yang jalan, jadi tidak ada tindakan sama sekali. Gerbang tetap tertutup, dan kamu terpaksa kembali membeli tiket dulu."},
+{stage:"Mudah",title:"Jembatan Tua",
+ story:"Di tengah hutan, sebuah jembatan kayu tua membentang di atas jurang. Papan peringatan berbunyi: “Beban maksimum 50 kg.” Kamu membawa beberapa kardus titipan warga. Satu kardus beratnya 15 kg.",
+ tip:"if-else punya dua jalur. Kondisi benar: blok if jalan. Kondisi salah: blok else jalan. Salah satunya pasti jalan.",
+ q:"Berapa kardus yang kamu bawa melewati jembatan?",
+ opts:[{l:"Bawa 2 kardus (30 kg)",v:{beban:30}},{l:"Bawa 4 kardus (60 kg)",v:{beban:60}}],
+ decl:function(v){return "int beban = "+v.beban+";"},
+ blocks:[{c:function(v){return v.beban<=50},ct:"beban <= 50",t:"if (beban <= 50) {\n    printf(\"Lewat jembatan\");\n}",out:"Jembatan berderak pelan, tetapi kuat menahanmu. Kamu tiba di seberang dengan selamat."},
+  {c:null,t:"else {\n    printf(\"Memutar lewat sungai\");\n}",out:"Papan jembatan mulai retak, jadi kamu mundur dan memutar lewat sungai. Sepatumu basah, dan perjalanan jadi lebih lama."}]},
+{stage:"Sedang",title:"Gua Gelap",
+ story:"Jalan pintas menuju kota ada di dalam Gua Gelap. Di mulut gua ada tulisan di batu: “Hanya yang membawa obor DAN peta boleh masuk.” Di perkemahan dekat situ kamu bisa menyiapkan bekalmu.",
+ tip:"&& berarti DAN. Kondisi baru benar kalau kedua sisinya benar. Angka 1 berarti dibawa, angka 0 berarti tidak.",
+ q:"Apa yang kamu bawa masuk gua?",
+ opts:[{l:"Obor dan peta",v:{obor:1,peta:1}},{l:"Obor saja",v:{obor:1,peta:0}},{l:"Peta saja",v:{obor:0,peta:1}}],
+ decl:function(v){return "int obor = "+v.obor+";\nint peta = "+v.peta+";"},
+ blocks:[{c:function(v){return v.obor==1&&v.peta==1},ct:"obor == 1 && peta == 1",t:"if (obor == 1 && peta == 1) {\n    printf(\"Masuk gua\");\n}",out:"Cahaya obor menerangi dinding gua, dan petamu menunjukkan lorong yang benar. Kamu keluar di sisi lain bukit."},
+  {c:null,t:"else {\n    printf(\"Mundur dan siapkan ulang\");\n}",out:"Kamu merasa belum siap, jadi mundur dan menyiapkan bekal lagi. Waktu terbuang, tetapi kamu aman."}]},
+{stage:"Sedang",title:"Pasar Senja",
+ story:"Perutmu keroncongan saat tiba di Pasar Senja. Penjual makanan berseru: “Rp30.000 ke atas dapat paket besar, Rp15.000 ke atas dapat paket sedang, selain itu dapat roti saja!”",
+ tip:"else-if dipakai untuk tiga pilihan atau lebih. Kondisi dicek dari atas ke bawah, dan hanya satu blok yang jalan.",
+ q:"Berapa uang yang kamu bayarkan?",
+ opts:[{l:"Rp45.000",v:{uang:45000}},{l:"Rp30.000",v:{uang:30000}},{l:"Rp15.000",v:{uang:15000}},{l:"Rp10.000",v:{uang:10000}}],
+ decl:function(v){return "int uang = "+v.uang+";"},
+ blocks:[{c:function(v){return v.uang>=30000},ct:"uang >= 30000",t:"if (uang >= 30000) {\n    printf(\"Paket besar\");\n}",out:"Kamu mendapat paket besar: nasi, lauk, dan buah. Tenagamu pulih sepenuhnya."},
+  {c:function(v){return v.uang>=15000},ct:"uang >= 15000",t:"else if (uang >= 15000) {\n    printf(\"Paket sedang\");\n}",out:"Kamu mendapat paket sedang. Cukup mengenyangkan untuk melanjutkan perjalanan."},
+  {c:null,t:"else {\n    printf(\"Roti saja\");\n}",out:"Kamu hanya mendapat sepotong roti. Lumayan, tetapi perutmu masih terasa kosong."}]},
+{stage:"Sulit",title:"Mesin Penjaga Pos",
+ story:"Di Pos Penjaga, sebuah mesin menilai kecepatan perjalananmu dan memberi medali: emas untuk skor 80 ke atas, perak untuk skor 50 ke atas, dan perunggu untuk sisanya. Namun mesin itu baru diperbaiki, dan kodenya mencurigakan.",
+ tip:"Urutan kondisi memengaruhi hasil. Komputer berhenti di blok pertama yang benar, jadi kondisi yang paling ketat harus ditaruh paling atas.",
+ q:"Skor berapa yang kamu setorkan ke mesin?",
+ opts:[{l:"Skor 90",v:{skor:90}},{l:"Skor 60",v:{skor:60}},{l:"Skor 30",v:{skor:30}}],
+ decl:function(v){return "int skor = "+v.skor+";"},
+ blocks:[{c:function(v){return v.skor>=50},ct:"skor >= 50",t:"if (skor >= 50) {\n    printf(\"Medali perak\");\n}",out:"Mesin memberimu medali perak."},
+  {c:function(v){return v.skor>=80},ct:"skor >= 80",t:"else if (skor >= 80) {\n    printf(\"Medali emas\");\n}",out:"Mesin memberimu medali emas."},
+  {c:null,t:"else {\n    printf(\"Medali perunggu\");\n}",out:"Mesin memberimu medali perunggu."}],
+ fix:{q:"Dengan skor 90, mesin ini memberi perak padahal seharusnya emas. Perbaikan apa yang tepat?",
+  opts:["Tukar urutan: skor >= 80 diperiksa lebih dulu, lalu skor >= 50","Ganti semua >= dengan ==","Hapus blok else di bagian bawah"],right:0,
+  why:"Skor 90 juga memenuhi skor >= 50, jadi blok perak jalan lebih dulu dan blok emas tidak pernah sempat dicek. Kondisi yang paling ketat (>= 80) harus di atas."}},
+{stage:"Sulit",title:"Menara Algoritma",
+ story:"Akhirnya kamu sampai di Menara Algoritma. Penyihir penjaga menantangmu: “Menang jika kamu membawa 3 kunci DAN energimu minimal 50. Lolos jika kunci minimal 2 ATAU energimu minimal 80. Selain itu, kamu kalah.” Ada empat jalur menuju puncak.",
+ tip:"|| berarti ATAU. Kondisi benar kalau salah satu sisinya benar. Hitung kondisi di blok pertama dulu, baru lanjut ke blok berikutnya.",
+ q:"Jalur mana yang kamu pilih?",
+ opts:[{l:"Jalur cepat: 3 kunci, energi 40",v:{kunci:3,energi:40}},{l:"Jalur seimbang: 3 kunci, energi 60",v:{kunci:3,energi:60}},{l:"Jalur santai: 2 kunci, energi 90",v:{kunci:2,energi:90}},{l:"Jalur nekat: 1 kunci, energi 30",v:{kunci:1,energi:30}}],
+ decl:function(v){return "int kunci = "+v.kunci+";\nint energi = "+v.energi+";"},
+ blocks:[{c:function(v){return v.kunci==3&&v.energi>=50},ct:"kunci == 3 && energi >= 50",t:"if (kunci == 3 && energi >= 50) {\n    printf(\"Menang!\");\n}",out:"Tiga kunci bersinar di tanganmu. Penyihir tersenyum dan menyerahkan kuncinya. Permata Logika tiba dengan sempurna. Kamu menang!"},
+  {c:function(v){return v.kunci>=2||v.energi>=80},ct:"kunci >= 2 || energi >= 80",t:"else if (kunci >= 2 || energi >= 80) {\n    printf(\"Lolos\");\n}",out:"Penyihir mengangguk. Kamu belum sempurna, tetapi cukup layak untuk lolos. Permata Logika tiba dengan selamat."},
+  {c:null,t:"else {\n    printf(\"Kalah\");\n}",out:"Penyihir menggeleng dan menutup pintu menara. Perjalananmu gagal kali ini, tetapi kamu sudah belajar banyak untuk mencoba lagi."}]}
+];
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")};
+var G;
+
+function courier(items){
+  return '<g class="cour"><g class="bob"><text x="40" y="100" font-size="13" text-anchor="middle">'+items+'</text><rect x="26" y="123" width="8" height="14" rx="2" fill="#c27a00"/><rect x="32" y="121" width="16" height="22" rx="4" fill="#2d6cdf"/><rect x="34" y="143" width="4" height="7" fill="#333"/><rect x="42" y="143" width="4" height="7" fill="#333"/><circle cx="40" cy="112" r="9" fill="#f2c9a0"/><path d="M31 110 Q40 98 49 110Z" fill="#b8392f"/><circle cx="43" cy="113" r="1.3" fill="#222"/></g></g>';
+}
+function scene(ci,v,r){
+  var sc=$("scene"),cls="",d=150,items="",props="",ok=(r!==null&&r!==undefined);
+  var base='<rect width="360" height="180" fill="var(--sky)"/><circle cx="324" cy="28" r="15" fill="#ffd966"/><g class="cloud"><ellipse cx="80" cy="30" rx="26" ry="9" fill="#fff" opacity=".8"/><ellipse cx="98" cy="25" rx="16" ry="8" fill="#fff" opacity=".8"/></g><rect y="150" width="360" height="30" fill="var(--gnd)"/>';
+  if(ci===0){
+    if(v&&v.tiket)items="🎫";
+    props='<rect x="190" y="70" width="14" height="80" fill="var(--stone)"/><rect x="266" y="70" width="14" height="80" fill="var(--stone)"/><rect x="186" y="60" width="98" height="14" rx="3" fill="var(--stone)"/><rect class="door" x="204" y="74" width="62" height="76" fill="var(--wood)"/><text x="235" y="52" font-size="12" text-anchor="middle" fill="var(--ink)">Gerbang Hutan</text>';
+    if(ok){cls=r===0?"enter open":"bump";d=r===0?195:115}
+  }else if(ci===1){
+    if(v)items="📦".repeat(v.beban/15);
+    props='<rect x="120" y="150" width="120" height="30" fill="var(--dark)"/><g class="bridge"><rect x="120" y="142" width="120" height="8" fill="var(--wood)"/><path d="M135 142V150M155 142V150M175 142V150M195 142V150M215 142V150" stroke="#5a3a1c" stroke-width="2"/></g><text x="180" y="125" font-size="11" text-anchor="middle" fill="var(--ink)">Maks 50 kg</text>';
+    if(ok){cls=r===0?"go":"bump fall";d=r===0?250:85}
+  }else if(ci===2){
+    items=(v&&v.obor?"🔦":"")+(v&&v.peta?"🗺️":"");
+    props='<path d="M225 150Q285 40 345 150Z" fill="var(--stone)"/><path d="M262 150Q285 95 308 150Z" fill="var(--dark)"/><ellipse class="cglow" cx="285" cy="140" rx="16" ry="14" fill="#ffd966"/><text x="285" y="92" font-size="11" text-anchor="middle" fill="var(--ink)">Gua Gelap</text>';
+    if(ok){cls=r===0?"enter lit":"bump";d=r===0?240:140}
+  }else if(ci===3){
+    if(v)items="🪙 "+v.uang/1000+"rb";
+    props='<rect x="210" y="105" width="100" height="45" fill="var(--wood)"/><rect x="200" y="88" width="120" height="18" fill="#d64550"/><path d="M220 88v18M240 88v18M260 88v18M280 88v18M300 88v18" stroke="#fff" stroke-width="8" opacity=".85"/>';
+    if(ok){cls="go";d=125;props+='<text class="medal" x="260" y="78" font-size="34" text-anchor="middle">'+["🍱","🍙","🍞"][r]+'</text>'}
+  }else if(ci===4){
+    var bug=ok&&v&&v.skor>=80&&r===0;
+    props='<g class="machine"><rect x="215" y="70" width="90" height="80" rx="8" fill="var(--stone)"/><rect x="225" y="80" width="70" height="24" rx="3" fill="#0e2a1c"/><text x="260" y="97" font-size="12" text-anchor="middle" fill="#7cfc9a" style="font-family:monospace">SKOR '+(v?v.skor:"?")+'</text><rect x="240" y="115" width="20" height="8" fill="var(--dark)"/></g>';
+    if(bug)props+='<text x="232" y="64" font-size="18">⚡</text><text x="290" y="60" font-size="18">⚡</text>';
+    if(ok){cls=bug?"go bug":"go";d=125;props+='<text class="medal" x="260" y="50" font-size="34" text-anchor="middle">'+["🥈","🥇","🥉"][r]+'</text>'}
+  }else{
+    if(v)items="🔑".repeat(v.kunci);
+    props='<rect x="235" y="30" width="70" height="120" fill="var(--stone)"/><path d="M235 30L270 8L305 30Z" fill="var(--dark)"/><rect x="248" y="50" width="12" height="16" fill="#ffd966"/><rect x="280" y="50" width="12" height="16" fill="#ffd966"/><rect x="248" y="80" width="12" height="16" fill="#ffd966"/><rect x="280" y="80" width="12" height="16" fill="#ffd966"/><rect class="door" x="257" y="112" width="26" height="38" fill="var(--wood)"/><text class="gem" x="270" y="8" font-size="14" text-anchor="middle">💎</text>';
+    if(v)props+='<text x="10" y="16" font-size="11" fill="var(--ink)">⚡ energi</text><rect x="58" y="8" width="100" height="9" rx="4" fill="none" stroke="var(--ink)"/><rect x="58" y="8" width="'+v.energi+'" height="9" rx="4" fill="'+(v.energi>=50?"#16794a":"#b8392f")+'"/>';
+    if(ok){
+      cls=r<2?"enter open":"bump";d=r<2?190:150;
+      if(r<2){var n=r===0?6:2,e=["⭐","✨","🎉","⭐","✨","🎉"];for(var i=0;i<n;i++)props+='<text class="star" x="'+(225+i*18)+'" y="'+(70+(i%2)*20)+'" font-size="18" style="animation-delay:'+(1.6+i*.2)+'s">'+e[i]+'</text>'}
+    }
+  }
+  sc.setAttribute("class",cls);sc.style.setProperty("--d",d+"px");
+  sc.innerHTML=base+props+courier(items);
+}
+function run(ch,v){for(var i=0;i<ch.blocks.length;i++){var b=ch.blocks[i];if(b.c===null||b.c(v))return i}return -1}
+
+$("start").onclick=function(){G={i:0,score:0,ok:0,max:0,v:null,idx:0};$("home").hidden=true;$("end").hidden=true;$("play").hidden=false;load()};
+$("again").onclick=$("start").onclick;
+
+function dots(){var d=$("dots");d.innerHTML="";for(var i=0;i<CH.length;i++){var e=document.createElement("i");e.className=i<G.i?"done":i===G.i?"now":"";d.appendChild(e)}}
+
+function load(){
+  var ch=CH[G.i];G.v=null;scene(G.i,null,null);
+  $("score").textContent=G.score;dots();
+  var t=$("stage");t.textContent=ch.stage;t.className="tag "+ch.stage.toLowerCase();
+  $("ctitle").textContent="Pos "+(G.i+1)+": "+ch.title;
+  $("story").textContent=ch.story;$("tip").textContent="Ingat: "+ch.tip;
+  $("choiceq").textContent=ch.q;
+  var o=$("opts");o.innerHTML="";
+  ch.opts.forEach(function(x,k){var b=document.createElement("button");b.textContent=x.l;b.onclick=function(){choose(k)};o.appendChild(b)});
+  $("codearea").hidden=true;$("fb").innerHTML="";$("fixarea").innerHTML="";$("outcome").innerHTML="";$("next").hidden=true;
+  window.scrollTo(0,0);
+}
+
+function choose(k){
+  var ch=CH[G.i];G.v=ch.opts[k].v;scene(G.i,G.v,null);
+  document.querySelectorAll("#opts button").forEach(function(b,i){b.disabled=true;if(i===k)b.style.borderColor="var(--acc)"});
+  $("codearea").hidden=false;
+  $("ask").textContent="Kodenya membaca keputusanmu. Tebak: blok mana yang dijalankan? Ketuk blok kodenya.";
+  var c=$("code");c.innerHTML="";G.blocks=[];
+  var d=document.createElement("div");d.className="blk decl";d.textContent=ch.decl(G.v);c.appendChild(d);
+  ch.blocks.forEach(function(b,i){var e=document.createElement("button");e.className="blk";e.textContent=b.t;e.onclick=function(){predict(i)};c.appendChild(e);G.blocks.push(e)});
+  var nb=$("nonebtn");nb.innerHTML="";
+  if(ch.noElse){var n=document.createElement("button");n.className="none";n.textContent="Tidak ada blok yang jalan";n.onclick=function(){predict(-1)};nb.appendChild(n)}
+  $("codearea").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function predict(p){
+  var ch=CH[G.i],r=run(ch,G.v),good=p===r;scene(G.i,G.v,r);$("scene").scrollIntoView({behavior:"smooth",block:"start"});
+  G.max+=10;if(good){G.ok++;G.score+=10}
+  $("score").textContent=G.score;
+  G.blocks.forEach(function(e,i){e.disabled=true;e.classList.add(i===r?"hit":"skip")});
+  document.querySelectorAll("#nonebtn button").forEach(function(b){b.disabled=true});
+  var li="";
+  for(var i=0;i<ch.blocks.length;i++){
+    var b=ch.blocks[i];
+    if(b.c===null){li+="<li>Semua kondisi di atas salah, jadi blok <b>else</b> yang jalan.</li>";break}
+    var ok=b.c(G.v);
+    li+="<li><code>"+esc(b.ct)+"</code>: <b>"+(ok?"benar":"salah")+"</b>"+(ok?". Blok ini jalan, sisanya dilewati.":". Lanjut ke blok berikutnya.")+"</li>";
+    if(ok)break;
+  }
+  if(r===-1)li+="<li>Tidak ada kondisi yang benar dan tidak ada else, jadi tidak ada blok yang jalan.</li>";
+  $("fb").innerHTML="<div class=\"fb "+(good?"ok":"no")+"\"><b>"+(good?"Tebakanmu tepat! +10 poin":"Belum tepat. Blok yang jalan ditandai kuning.")+"</b><ul>"+li+"</ul></div>";
+  var out=r===-1?ch.none:ch.blocks[r].out;
+  $("outcome").innerHTML="<div class=\"story\"></div>";$("outcome").firstChild.textContent=out;
+  if(ch.fix)showFix(ch.fix);else ready();
+}
+
+function showFix(f){
+  var a=$("fixarea");a.innerHTML="";
+  var q=document.createElement("div");q.className="card ui";q.innerHTML="<b></b><div class=\"opts\" id=\"fixopts\"></div><div id=\"fixfb\"></div>";
+  q.firstChild.textContent="Perbaiki bugnya! "+f.q;a.appendChild(q);
+  f.opts.forEach(function(t,k){var b=document.createElement("button");b.textContent=t;b.onclick=function(){
+    document.querySelectorAll("#fixopts button").forEach(function(x){x.disabled=true});
+    var good=k===f.right;G.max+=10;if(good){G.ok++;G.score+=10}$("score").textContent=G.score;
+    $("fixfb").innerHTML="<div class=\"fb "+(good?"ok":"no")+"\"><b>"+(good?"Tepat! +10 poin":"Belum tepat.")+"</b><p></p></div>";
+    $("fixfb").querySelector("p").textContent=(good?"":"Jawaban yang benar: "+f.opts[f.right]+". ")+f.why;ready();
+  };document.getElementById("fixopts").appendChild(b)});
+}
+
+function ready(){var n=$("next");n.hidden=false;n.textContent=G.i<CH.length-1?"Lanjut ke pos berikutnya":"Lihat akhir cerita";}
+$("next").onclick=function(){if(G.i<CH.length-1){G.i++;load()}else finish()};
+
+function finish(){
+  $("play").hidden=true;$("end").hidden=false;
+  var pct=G.score/G.max;
+  var rank=pct>=0.85?"Kurir Legendaris":pct>=0.6?"Kurir Handal":"Kurir Pemula";
+  $("endrank").textContent="Pangkatmu: "+rank;
+  $("endtext").textContent=pct>=0.85?"Kamu membaca jalur percabangan dengan sangat teliti, termasuk urutan kondisi dan operator && dan ||.":pct>=0.6?"Bagus! Sedikit lagi teliti pada urutan kondisi dan angka batas, dan kamu siap jadi legenda.":"Perjalanan awal yang bagus. Ingat: baca kondisi dari atas ke bawah, dan berhenti di blok pertama yang benar. Coba lagi!";
+  $("endscore").textContent="Poin: "+G.score+" dari "+G.max+" ("+G.ok+" tebakan benar).";
+}
+</script>
+</body>
+</html>
